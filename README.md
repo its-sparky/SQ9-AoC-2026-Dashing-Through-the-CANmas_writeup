@@ -569,4 +569,4 @@ The default target is the retired instance from this run and must be overridden 
 
 ---
 
-**Series navigation:** [← SQ8: The Stream](https://github.com/its-sparky/SQ8-AoC-2026-The-Stream_writeup)
+**Series navigation:** [← SQ8: The Stream](https://github.com/its-sparky/SQ8-AoC-2026-The-Stream_writeup) · [SQ10: The Scaling of Mt. Ransummit →](https://github.com/its-sparky/SQ10-AoC-2026-The-Scaling-of-Mt-Ransummit_writeup)
