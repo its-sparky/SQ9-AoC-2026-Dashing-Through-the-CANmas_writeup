@@ -1,6 +1,6 @@
 # TryHackMe — Side Quest 9 — CYPHER CREEK • OPEN ALL NIGHT — “Trouble at Cypher Creek”
 
-> **Private writeup. Not for publication before around New Year.** Flags, credentials and instance identifiers are redacted.
+> Part of the Advent of Cyber 2026 Sidequest writeup series by Spark.Cakes. Flags, credentials and instance identifiers are redacted.
 
 
 | | |
@@ -211,7 +211,7 @@ With FastCGI file read available, `/entrypoint.sh` was readable. Its opening lin
 
 ```bash
 # Set root password (same as fleet-sync service account for privilege escalation path)
-echo "root:Nx_W@F_Acc3ss!_8832" | chpasswd
+echo "root:<redacted>" | chpasswd
 ```
 
 The packaged framework rediscovers this line automatically with a regex instead of hard-coding the password in the script body.
@@ -240,7 +240,7 @@ A scan from inside the container then showed `10.10.20.3:29536` open (`evidence/
 
 - Fleet Registry base URL: `http://10.10.10.2:8080` (the working scheme was HTTP, not HTTPS)
 - service account: `svc_waf`
-- password: `Nx_W@F_Acc3ss!_8832` (the same value as the container's root password)
+- password: `<redacted>` (the same value as the container's root password)
 - a credential JSON template with `{"username":"%s","password":"%s","source":"peakboard"}`
 - an internal health path `/api/v1/healthcheck` and an `X-Internal-Token: nhsa-<timestamp>` header scheme
 
@@ -255,7 +255,7 @@ POST /login HTTP/1.1
 Host: 10.10.10.2:8080
 Content-Type: application/x-www-form-urlencoded
 
-username=svc_waf&password=Nx_W@F_Acc3ss!_8832
+username=svc_waf&password=<redacted>
 ```
 
 The response landed on `http://10.10.10.2:8080/dashboard` as the operator account. The session cookie payload decoded to:
@@ -394,7 +394,7 @@ UDS payload: 23 44 00 00 20 00 00 00 00 40
 The response was `0x63` followed by the memory contents. Read at `0x2000`:
 
 ```text
-hex: 54484d7b643134675f6d3064756c335f70776e33645f673474337734797d...
+hex: <redacted — decodes to the flag>
 txt: THM{████…}
 ```
 
@@ -504,7 +504,7 @@ POST /login HTTP/1.1
 Host: 10.10.10.2:8080
 Content-Type: application/x-www-form-urlencoded
 
-username=svc_waf&password=Nx_W@F_Acc3ss!_8832
+username=svc_waf&password=<redacted>
 ```
 
 ```http
